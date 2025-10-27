@@ -1,0 +1,300 @@
+body {
+    background-color: #e3d8d8;
+    overflow-x: hidden;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-wrapper {
+    display: flex;
+    align-items: center;  /* вертикальне вирівнювання */
+    gap: 20px;            /* відступ між картинкою і текстом */
+    margin-bottom: 20px;
+}
+
+.site-logo {
+    width: 80px;
+    height: auto;
+    margin: 10px;
+}
+
+.title-list {
+    display: flex;
+    justify-content: center;
+}
+
+.text-wrapper {
+    margin: 0;  /* обнуляємо нижній відступ, якщо не потрібен */
+}
+
+
+.button-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.full-line {
+    border: none;
+    height: 2px;
+    background-color: #000;
+    width: 100vw;
+    margin-top: 30px; /* відступ згори */
+}
+
+.photo-info-flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.update-form {
+    margin-top: 20px;
+}
+
+.photo-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Відстань між пунктами */
+}
+
+.info-item p {
+    margin: 2px 0; /* Маленька відстань між заголовком і значенням */
+}
+
+/* Нові зміни */
+.employee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+.card {
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+    position: relative;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: center; /* Центрує горизонтально */
+    align-items: center;     /* Центрує вертикально */
+    padding: 8px;
+    cursor: grab;
+}
+
+.drag-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: grab;
+    user-select: none;
+}
+
+.card-body {
+    padding: 0 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Дозволяємо виділення тексту, але не зображення */
+.employee-photo {
+    width: 215px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* Дозволити виділення тексту всередині картки */
+.employee-card,
+.employee-card *:not(img) {
+    user-select: text;
+}
+
+.employee-info p {
+    margin-bottom: 4px;
+}
+
+.info-block {
+    margin-bottom: 10px;
+}
+
+.employee-details p {
+    margin-bottom: 6px;
+}
+
+.card-footer {
+    border-top: 1px solid #eee;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-footer form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-footer input[type="text"],
+.card-footer input[type="file"] {
+    padding: 6px;
+    font-size: 14px;
+}
+
+.card-footer button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.card-footer button:hover {
+    background-color: #0056b3;
+}
+
+.add-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.preview-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875em;
+    display: none;
+}
+
+/*Сторінка додавання працівника*/
+.add-form {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+}
+.add-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.body-edit {
+    background-color: #eee1e1;
+}
+
+/* Контейнер форми */
+.edit-form {
+    max-width: 600px;
+    padding: 30px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    margin-top: 50px;
+}
+
+/* Поточне фото */
+.preview-img {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Валідація Bootstrap */
+.invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 5px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.is-invalid + .invalid-feedback,
+.invalid-feedback.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.employee-card {
+    flex: 1 1 calc(50% - 30px); /* 2 картки в ряд з проміжком */
+    max-width: calc(50% - 30px);
+    min-width: 300px;
+    margin: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/*Сторінка attendance*/
+.qr-img {
+    width: 140px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.employee-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.employee-block {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+/* Робимо 1 картку в ряд на малих екранах */
+@media (max-width: 768px) {
+    .employee-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+

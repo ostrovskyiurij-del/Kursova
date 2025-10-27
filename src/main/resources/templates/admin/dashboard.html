@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель адміністратора</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link th:rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-card {
+            max-width: 450px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            text-align: center;
+        }
+
+        .admin-card h3 {
+            margin-bottom: 20px;
+        }
+
+        .admin-card .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .icon {
+            font-size: 40px;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="admin-card">
+    <div class="icon">
+        🛡️
+    </div>
+    <h3>Адміністративна панель</h3>
+    <p class="text-muted">Ви успішно увійшли як адміністратор.</p>
+    <a th:href="@{/}" class="btn btn-outline-primary">🏠 Головна</a>
+    <a href="/admin/change-pin" class="btn btn-warning">🔑 Змінити PIN-код</a>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

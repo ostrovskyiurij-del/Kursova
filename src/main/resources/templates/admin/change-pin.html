@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Зміна PIN-коду</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h3>🔒 Зміна PIN-коду</h3>
+
+    <form th:action="@{/admin/change-pin}" method="post">
+        <div class="mb-3">
+            <label class="form-label">Старий PIN</label>
+            <input type="password" name="oldPin" class="form-control" maxlength="4" pattern="\d{4}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Новий PIN</label>
+            <input type="password" name="newPin" class="form-control" maxlength="4" pattern="\d{4}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Оновити PIN</button>
+    </form>
+
+    <div th:if="${param.error}" class="text-danger status-msg text-center">
+        ❌ Невірний старий PIN-код
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

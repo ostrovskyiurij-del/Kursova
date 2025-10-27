@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Введення PIN-коду</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link th:rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <style>
+        body, html {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+        }
+        .auth-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .auth-box form input {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-box">
+    <div th:if="${message != null and !#strings.isEmpty(message)}" class="alert alert-success" th:text="${message}"></div>
+    <div th:if="${error != null and !#strings.isEmpty(error)}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${param.error}" class="alert alert-danger">
+        <span th:switch="${param.error}">
+            <span th:case="'true'">Неправильний PIN-код. Спробуйте ще раз.</span>
+            <span th:case="'emailNotVerified'">Email не підтверджено. Перевірте пошту.</span>
+            <span th:case="'invalidToken'">Недійсний або протермінований токен.</span>
+            <span th:case="*">Сталася помилка. Спробуйте пізніше.</span>
+        </span>
+    </div>
+
+    <div th:if="${param.resetSuccess}" class="alert alert-success">
+        PIN успішно скинуто. Увійдіть з новим PIN.
+    </div>
+
+    <div th:if="${param.sent}" class="alert alert-success">
+        Лист для скидання PIN-коду надіслано на вказаний email.
+    </div>
+
+    <div th:if="${param.success}" class="alert alert-success" th:text="${param.success}"></div>
+    <div th:if="${pinExists}">
+        <h3>Введіть PIN для входу</h3>
+        <form th:action="@{/admin/unlock}" method="post">
+            <input type="password" name="pin" maxlength="4" class="form-control" required>
+            <button type="submit" class="btn btn-primary mt-3">Увійти</button>
+        </form>
+        <p class="mt-3">
+            <a th:href="@{/admin/forgot-pin}">Забули PIN-код?</a>
+        </p>
+    </div>
+
+    <div th:if="${not pinExists}">
+        <h3>Створіть PIN-код для адміністратора</h3>
+        <form th:action="@{/admin/create-pin}" method="post">
+            <label>Email адміністратора:</label>
+            <input type="email" name="email" class="form-control" required>
+
+            <label class="mt-3">Новий PIN:</label>
+            <input type="password" name="newPin" maxlength="4" class="form-control" required>
+
+            <label class="mt-3">Резервний PIN (для відновлення):</label>
+            <input type="text" name="recoveryCode" class="form-control" required>
+
+            <button type="submit" class="btn btn-success mt-3">Зберегти</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    window.history.pushState(null, null, window.location.href);
+    window.onpopstate = function () {
+        window.history.pushState(null, null, window.location.href);
+    };
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Backspace" && !event.target.matches("input, textarea")) {
+            event.preventDefault();
+        }
+    });
+    if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+</script>
+
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

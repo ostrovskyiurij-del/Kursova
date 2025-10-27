@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування працівника</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="body-edit">
+    <div class="container">
+        <div class="edit-form shadow">
+            <h3 class="text-center mb-4">Редагування працівника</h3>
+            <form th:action="@{'/photo/update/' + ${photo.id}}" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+                <div class="mb-3 text-center">
+                    <label class="form-label d-block">Поточне фото</label>
+                    <img th:src="@{'/photo/' + ${photo.id}}" id="currentPhoto" class="preview-img mb-2">
+                    <br>
+                    <input type="file" name="photo" class="form-control" accept="image/*" onchange="previewNewPhoto(this)">
+                </div>
+                <div class="mb-3 row">
+                    <div class="col-md-4">
+                        <label class="form-label">Ім’я</label>
+                        <input type="text" name="name" id="name" class="form-control" th:value="${photo.name}" required>
+                        <div class="invalid-feedback" id="name-error">Ім’я має містити щонайменше 2 символи.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Номер телефону</label>
+                        <input type="text" name="number_phone" id="number_phone" class="form-control" th:value="${photo.number_phone}" required>
+                        <div class="invalid-feedback" id="phone-error">Введіть коректний номер, наприклад: +380931234567</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" id="email" class="form-control" th:value="${photo.email}" required>
+                        <div class="invalid-feedback" id="email-error">Введіть дійсну адресу електронної пошти.</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Адреса</label>
+                    <input type="text" name="address" class="form-control" th:value="${photo.address}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Досвід</label>
+                    <input type="text" name="previous_work_experience" class="form-control" th:value="${photo.previous_work_experience}" required>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success">Зберегти</button>
+                    <a th:href="@{/}" class="btn btn-secondary ms-2">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-2">© 2025 Нарахування заробітної плати. Всі права захищено.</p>
+            <p class="small mb-0">Розроблено для зручності HR та бухгалтерії</p>
+        </div>
+    </footer>
+
+    <script>
+        function previewNewPhoto(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('currentPhoto').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        function validateForm() {
+            let valid = true;
+
+            const name = document.getElementById("name");
+            const phone = document.getElementById("number_phone");
+            const email = document.getElementById("email");
+
+            // Name
+            if (name.value.trim().length < 2) {
+                name.classList.add("is-invalid");
+                document.getElementById("name-error").classList.add("active");
+                valid = false;
+            } else {
+                name.classList.remove("is-invalid");
+                document.getElementById("name-error").classList.remove("active");
+            }
+
+            // Phone
+            const phoneRegex = /^\+?[0-9]{10,15}$/;
+            if (!phoneRegex.test(phone.value.trim())) {
+                phone.classList.add("is-invalid");
+                document.getElementById("phone-error").classList.add("active");
+                valid = false;
+            } else {
+                phone.classList.remove("is-invalid");
+                document.getElementById("phone-error").classList.remove("active");
+            }
+
+            // Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                email.classList.add("is-invalid");
+                document.getElementById("email-error").classList.add("active");
+                valid = false;
+            } else {
+                email.classList.remove("is-invalid");
+                document.getElementById("email-error").classList.remove("active");
+            }
+
+            return valid;
+        }
+    </script>
+    <script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+    <script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+    <script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

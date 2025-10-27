@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Зміна резервного коду</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .status-msg {
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card bg-white">
+    <h3 class="text-center mb-4">🔐 Зміна резервного коду</h3>
+
+    <form action="/admin/change-recovery" method="post">
+        <div class="mb-3">
+            <label class="form-label">Старий резервний код:</label>
+            <input type="text" name="oldRecoveryCode" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Новий резервний код:</label>
+            <input type="text" name="newRecoveryCode" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Оновити</button>
+    </form>
+
+    <p th:if="${param.error}" class="text-danger status-msg">❌ Невірний старий резервний код</p>
+    <p th:if="${param.recoveryChanged}" class="text-success status-msg">✅ Резервний код успішно змінено</p>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Головна</title>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+        <link th:rel="stylesheet" type="text/css" th:href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="header-wrapper">
+                <a th:href="@{/}">
+                    <img src="/images/Logo.png" alt="Нарахування заробітної плати" class="site-logo">
+                </a>
+                <div class="text-wrapper">
+                    <h1>Нарахування заробітної плати</h1>
+                </div>
+            </div>
+        </header>
+
+        <div class="button-wrapper">
+            <a th:href="@{/}" class="btn btn-outline-info">Відділ кадрів</a>
+            <a th:href="@{/attendance}" class="btn btn-outline-info">Фінансовий відділ</a>
+            <a th:href="@{/admin/lock}" class="btn btn-warning">🔒 Заблокувати</a>
+            <a href="/admin/change-pin" class="btn btn-warning">Змінити PIN-код</a>
+        </div>
+
+        <hr class="full-line">
+
+        <h2 class="title-list">Список працівників</h2>
+        <div id="employee-list" class="employee-list d-flex flex-wrap gap-3 justify-content-center">
+            <div class="card employee-card" th:each="photo : ${photos}" th:attr="data-id=${photo.id}" draggable="true">
+                <div class="card-header">
+                    <button class="drag-btn handle">⋮⋮⋮</button>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start gap-3">
+                        <img th:src="@{'/photo/' + ${photo.id}}" alt="Фото" class="employee-photo">
+                        <div class="employee-info">
+                            <div class="info-block">
+                                <p><strong>ПІБ:</strong></p>
+                                <p><span th:text="${photo.name}">Unknown</span></p>
+                            </div>
+                            <div class="info-block">
+                                <p><strong>Номер телефону:</strong></p>
+                                <p><span th:text="${photo.number_phone}">Unknown</span></p>
+                            </div>
+                            <div class="info-block">
+                                <p><strong>Email:</strong></p>
+                                <p><span th:text="${photo.email}">Unknown</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="employee-details mt-3">
+                        <div class="info-block">
+                            <p><strong>Адреса:</strong></p>
+                            <p><span th:text="${photo.address}">Unknown</span></p>
+                        </div>
+                        <div class="info-block">
+                            <p><strong>Досвід:</strong></p>
+                            <p><span th:text="${photo.previous_work_experience}">Unknown</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{'/photo/edit/' + ${photo.id}}" class="btn btn-outline-primary">Редагувати</a>
+                    <button type="button" class="btn btn-danger delete-btn" th:data-id="${photo.id}" th:data-name="${photo.name}">Видалити</button>
+                </div>
+            </div>
+            <p class="text-center" th:if="${#lists.isEmpty(photos)}">Працівників немає</p>
+        </div>
+
+        <!-- Модальне вікно підтвердження видалення -->
+        <div class="modal fade" id="confirmDelete" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmDeleteLabel">Підтвердження видалення</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+                    </div>
+                    <div class="modal-body">
+                        Ви впевнені, що хочете видалити <strong id="deleteText"></strong>?
+                        <br><i>Цю дію не можна буде повернути.</i><br><br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="keepHistoryCheckbox">
+                            <label class="form-check-label" for="keepHistoryCheckbox">
+                                Зберегти журнал відвідувань у PDF
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Видалити</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="full-line">
+
+        <div class="add-button">
+            <a th:href="@{/adds}" class="btn btn-outline-info">➕ Додати</a>
+        </div>
+
+        <footer class="bg-dark text-white mt-5 py-4">
+            <div class="container text-center">
+                <p class="mb-2">© 2025 Нарахування заробітної плати. Всі права захищено.</p>
+                <p class="small mb-0">Розроблено для зручності HR та бухгалтерії</p>
+            </div>
+        </footer>
+
+
+        <script>
+            const container = document.getElementById('employee-list');
+            let dragged;
+
+            container.addEventListener('dragstart', (e) => {
+                dragged = e.target;
+                e.target.style.opacity = 0.5;
+            });
+
+            container.addEventListener('dragend', (e) => {
+                e.target.style.opacity = "";
+                saveNewOrder();
+            });
+
+            container.addEventListener('dragover', (e) => e.preventDefault());
+
+            container.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const card = e.target.closest('.card');
+                if (card && dragged !== card) {
+                    const allCards = [...container.children];
+                    const draggedIndex = allCards.indexOf(dragged);
+                    const targetIndex = allCards.indexOf(card);
+
+                    if (draggedIndex < targetIndex) {
+                        container.insertBefore(dragged, card.nextSibling);
+                    } else {
+                        container.insertBefore(dragged, card);
+                    }
+                }
+            });
+
+            function saveNewOrder() {
+                const ids = [...container.children].map(card => card.getAttribute("data-id"));
+
+                fetch("/photo/reorder", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(ids)
+                }).then(res => {
+                    if (!res.ok) {
+                        alert("Не вдалося зберегти порядок.");
+                    }
+                });
+            }
+
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            let deleteId = null;
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    deleteId = button.getAttribute('data-id');
+                    document.getElementById('deleteText').textContent = button.getAttribute('data-name');
+                    document.getElementById('keepHistoryCheckbox').checked = false;
+                    const modal = new bootstrap.Modal(document.getElementById('confirmDelete'));
+                    modal.show();
+                });
+            });
+
+            document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+                const keepHistory = document.getElementById('keepHistoryCheckbox').checked;
+                if (deleteId) {
+                    if (keepHistory) {
+                        fetch(`/photo/export-and-delete/${deleteId}`)
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('Помилка при завантаженні PDF');
+                                }
+                                return response.blob();
+                            })
+                            .then(blob => {
+                                const url = window.URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = `Журнал_відвідувань_${deleteId}.pdf`;
+                                document.body.appendChild(a);
+                                a.click();
+                                a.remove();
+                                window.URL.revokeObjectURL(url);
+
+                                // Видалити картку з DOM
+                                const card = document.querySelector(`.employee-card[data-id='${deleteId}']`);
+                                if (card) card.remove();
+
+                                // Закрити модальне вікно
+                                const modal = bootstrap.Modal.getInstance(document.getElementById('confirmDelete'));
+                                modal.hide();
+                            })
+                            .catch(error => {
+                                console.error('Помилка:', error);
+                            });
+                    } else {
+                        fetch(`/photo/delete/${deleteId}`, {
+                            method: 'POST'
+                        }).then(() => {
+                            // Видалити картку з DOM
+                            const card = document.querySelector(`.employee-card[data-id='${deleteId}']`);
+                            if (card) card.remove();
+
+                            // Закрити модальне вікно
+                            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmDelete'));
+                            modal.hide();
+                        });
+                    }
+                }
+            });
+            container.addEventListener('dragstart', (e) => {
+                if (!e.target.classList.contains('employee-card')) {
+                    const card = e.target.closest('.employee-card');
+                    if (card && e.target.classList.contains('handle')) {
+                        dragged = card;
+                        card.style.opacity = 0.5;
+                    } else {
+                        e.preventDefault();
+                    }
+                } else {
+                    dragged = e.target;
+                    e.target.style.opacity = 0.5;
+                }
+            });
+        </script>
+
+        <script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+        <script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+        <script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+    </body>
+</html>

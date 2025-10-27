@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додавання нового працівника</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="add-form shadow">
+        <h2>Новий працівник</h2>
+        <form action="/photo/upload" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Ім’я</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="photo" class="form-label">Фото</label>
+                <input type="file" name="photo" id="photo" class="form-control" accept="image/*" required>
+            </div>
+            <div class="mb-3">
+                <label for="number_phone" class="form-label">Номер телефону</label>
+                <input type="text" name="number_phone" id="number_phone" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" id="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="address" class="form-label">Адреса</label>
+                <input type="text" name="address" id="address" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="previous_work_experience" class="form-label">Досвід</label>
+                <input type="text" name="previous_work_experience" id="previous_work_experience" class="form-control" required>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">Додати</button>
+                <a href="/" class="btn btn-secondary ms-2">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="bg-dark text-white mt-5 py-4">
+    <div class="container text-center">
+        <p class="mb-2">© 2025 Нарахування заробітної плати. Всі права захищено.</p>
+        <p class="small mb-0">Розроблено для зручності HR та бухгалтерії</p>
+    </div>
+</footer>
+
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

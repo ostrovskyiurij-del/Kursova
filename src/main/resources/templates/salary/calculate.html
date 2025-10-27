@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Нарахування зарплати</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link th:rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <form th:action="@{/salary/submit}" method="post">
+        <input type="hidden" name="photoId" th:value="${employee.id}">
+
+        <div class="mb-3">
+            <label class="form-label">Тип ставки:</label>
+            <select class="form-select" name="salaryType" required>
+                <option value="hourly">Погодинна ставка</option>
+                <option value="daily">Ставка за день</option>
+            </select>
+        </div>
+
+        <div class="mb-3" id="hourlyRateDiv">
+            <label class="form-label">Погодинна ставка (грн):</label>
+            <input type="number" step="0.01" class="form-control" name="hourlyRate">
+        </div>
+
+        <div class="mb-3" id="dailyRateDiv" style="display:none;">
+            <label class="form-label">Ставка за день (грн):</label>
+            <input type="number" step="0.01" class="form-control" name="dailyRate">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Премія (грн):</label>
+            <input type="number" step="0.01" class="form-control" name="bonus" value="0">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Штраф (грн):</label>
+            <input type="number" step="0.01" class="form-control" name="penalty" value="0">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">ПДФО (%)</label>
+            <input type="number" step="0.01" class="form-control" name="taxPercent"
+                   th:value="${taxSettings.taxPercent}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Військовий збір (%)</label>
+            <input type="number" step="0.01" class="form-control" name="militaryPercent"
+                   th:value="${taxSettings.militaryTaxPercent}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Нарахувати</button>
+    </form>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const salaryTypeSelect = document.querySelector('select[name="salaryType"]');
+        const hourlyRateDiv = document.getElementById('hourlyRateDiv');
+        const dailyRateDiv = document.getElementById('dailyRateDiv');
+        const hourlyInput = hourlyRateDiv.querySelector('input');
+        const dailyInput = dailyRateDiv.querySelector('input');
+
+        salaryTypeSelect.addEventListener('change', function() {
+            if (this.value === 'hourly') {
+                hourlyRateDiv.style.display = 'block';
+                dailyRateDiv.style.display = 'none';
+                hourlyRateDiv.querySelector('input').required = true;
+                dailyRateDiv.querySelector('input').required = false;
+                dailyInput.value = '';
+            } else {
+                hourlyRateDiv.style.display = 'none';
+                dailyRateDiv.style.display = 'block';
+                hourlyRateDiv.querySelector('input').required = false;
+                dailyRateDiv.querySelector('input').required = true;
+                hourlyInput.value = '';
+            }
+        });
+        salaryTypeSelect.dispatchEvent(new Event('change'));
+        /*]]>*/
+    </script>
+</div>
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>

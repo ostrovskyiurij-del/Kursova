@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Скидання PIN-коду</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0-alpha2/dist/css/bootstrap.css}">
+    <link th:rel="stylesheet" type="text/css" th:href="style.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h3>Скидання PIN-коду</h3>
+    <p>Введіть резервний код доступу (можна задати лише при першому створенні PIN).</p>
+    <form th:action="@{/admin/reset-pin}" method="post" class="mt-4">
+        <div class="mb-3">
+            <label class="form-label">Резервний код</label>
+            <input type="text" name="recoveryCode" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Новий PIN</label>
+            <input type="password" name="newPin" maxlength="4" class="form-control" required>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <form th:action="@{/admin/reset-pin}" method="post">
+                <button type="submit" class="btn btn-danger">Скинути PIN</button>
+            </form>
+            <form th:action="@{/admin/change-recovery-code-form}" method="get">
+                <button type="submit" class="btn btn-warning">Змінити резервний код</button>
+            </form>
+        </div>
+    </form>
+    <div th:if="${param.error}" class="text-danger mt-3">
+        Невірний резервний код. Спробуйте ще раз.
+    </div>
+
+    <form th:action="@{/admin/send-reset-link}" method="post" class="mt-5 mb-2">
+        <button type="submit" class="btn btn-primary">Надіслати посилання для скидання PIN</button>
+    </form>
+
+    <div th:if="${param.sent}" class="text-success mt-3">
+        Лист з посиланням для скидання було надіслано.
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.4/dist/jquery.js}"></script>
+<script th:src="@{/webjars/popperjs__core/2.11.7/dist/umd/popper.js}"></script>
+<script th:src="@{/webjars/bootstrap/5.3.0-alpha2/dist/js/bootstrap.bundle.js}"></script>
+</body>
+</html>
